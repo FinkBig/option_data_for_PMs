@@ -23,6 +23,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.interpolate import PchipInterpolator
 from datetime import datetime, timezone
+from pathlib import Path
 import math
 
 # Configuration
@@ -41,6 +42,8 @@ PRICE_RANGES = [
     ("$140k - $160k", 140_000, 160_000),
     ("Above $160k", 160_000, None),
 ]
+
+OUTPUT_DIR = Path("outputs")
 
 
 def fetch_deribit_options(ticker: str, target_date: datetime) -> pd.DataFrame:
@@ -394,6 +397,8 @@ def main():
     # Generate charts
     print()
     print("Generating charts...")
+
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     
     # 1. Derivatives plot
     call_derivative = call_spline_global.derivative()
@@ -422,8 +427,9 @@ def main():
     ax2.grid(True, alpha=0.3)
     
     plt.tight_layout()
-    plt.savefig('btc_derivatives.png', dpi=150, bbox_inches='tight')
-    print("✓ Saved: btc_derivatives.png")
+    chart_path = OUTPUT_DIR / 'btc_derivatives.png'
+    plt.savefig(chart_path, dpi=150, bbox_inches='tight')
+    print(f"✓ Saved: {chart_path}")
     plt.close()
     
     # 2. Bar chart of probabilities
@@ -444,8 +450,9 @@ def main():
         ax.text(prob + 0.01, i, f'{prob:.1%}', va='center', fontweight='bold', fontsize=10)
     
     plt.tight_layout()
-    plt.savefig('btc_probabilities_bar.png', dpi=150, bbox_inches='tight')
-    print("✓ Saved: btc_probabilities_bar.png")
+    chart_path = OUTPUT_DIR / 'btc_probabilities_bar.png'
+    plt.savefig(chart_path, dpi=150, bbox_inches='tight')
+    print(f"✓ Saved: {chart_path}")
     plt.close()
     
     # 3. CDF plot
@@ -506,8 +513,9 @@ def main():
     ax.set_ylim(-0.05, 1.05)
     
     plt.tight_layout()
-    plt.savefig('btc_probabilities_cdf.png', dpi=150, bbox_inches='tight')
-    print("✓ Saved: btc_probabilities_cdf.png")
+    chart_path = OUTPUT_DIR / 'btc_probabilities_cdf.png'
+    plt.savefig(chart_path, dpi=150, bbox_inches='tight')
+    print(f"✓ Saved: {chart_path}")
     plt.close()
     
     print()
@@ -519,10 +527,10 @@ def main():
             print(f"  {range_name:20s}: {prob:>6.2%}")
     print("=" * 80)
     print()
-    print("✓ Analysis complete! Generated 3 charts:")
-    print("  • btc_derivatives.png")
-    print("  • btc_probabilities_bar.png")
-    print("  • btc_probabilities_cdf.png")
+    print(f"✓ Analysis complete! Charts saved in: {OUTPUT_DIR.resolve()}")
+    print(f"  • {(OUTPUT_DIR / 'btc_derivatives.png').name}")
+    print(f"  • {(OUTPUT_DIR / 'btc_probabilities_bar.png').name}")
+    print(f"  • {(OUTPUT_DIR / 'btc_probabilities_cdf.png').name}")
 
 
 if __name__ == "__main__":

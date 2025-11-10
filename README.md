@@ -2,14 +2,28 @@
 
 A standalone Python script that fetches Bitcoin options data from Deribit and calculates risk-neutral probabilities for price ranges using the Breeden-Litzenberger methodology. Clone the repo, install the dependencies, and run one command to reproduce the analysis and export the charts.
 
+Project layout:
+
+```
+.
+├── outputs/                   # Generated charts (overwritten each run)
+├── src/
+│   ├── __init__.py
+│   └── breeden_litzenberger_btc.py
+├── README.md
+├── requirements.txt
+├── LICENSE
+└── .gitignore
+```
+
 ## Features
 
 - Fetches real-time Bitcoin options data from Deribit API
 - Calculates market-implied probabilities for Bitcoin price ranges
-- Generates three visualization charts:
-  - **btc_derivatives.png** - Option price derivatives (dC/dK and dP/dK)
-  - **btc_probabilities_bar.png** - Bar chart of price range probabilities
-  - **btc_probabilities_cdf.png** - Cumulative distribution function with price ranges
+- Generates three visualization charts (saved in `outputs/`):
+  - `outputs/btc_derivatives.png` - Option price derivatives (dC/dK and dP/dK)
+  - `outputs/btc_probabilities_bar.png` - Bar chart of price range probabilities
+  - `outputs/btc_probabilities_cdf.png` - Cumulative distribution function with price ranges
 
 ## Installation
 
@@ -33,7 +47,7 @@ From the project root:
 ```bash
 git clone https://github.com/FinkBig/option_data_for_PMs.git
 cd option_data_for_PMs
-python3 breeden_litzenberger_btc.py
+python3 -m src.breeden_litzenberger_btc
 ```
 
 If `python3` is not available, substitute `python`.
@@ -44,7 +58,7 @@ If `python3` is not available, substitute `python`.
 python3 -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python3 breeden_litzenberger_btc.py
+python3 -m src.breeden_litzenberger_btc
 ```
 
 The script will:
@@ -55,7 +69,7 @@ The script will:
    - $120k - $140k
    - $140k - $160k
    - Above $160k
-3. Generate three PNG charts in the current directory
+3. Generate three PNG charts inside `outputs/`
 4. Display the calculated probabilities in the terminal
 
 ## Configuration
@@ -70,10 +84,10 @@ Lower bounds are inclusive and upper bounds are exclusive. Use `None` to indicat
 
 ## Output
 
-The script generates three PNG files (overwritten on each run):
-- `btc_derivatives.png` - Shows the first derivatives of call and put option prices
-- `btc_probabilities_bar.png` - Bar chart showing probabilities for each price range
-- `btc_probabilities_cdf.png` - Cumulative distribution function with highlighted price ranges
+The script generates three PNG files inside `outputs/` (overwritten on each run):
+- `outputs/btc_derivatives.png` - Shows the first derivatives of call and put option prices
+- `outputs/btc_probabilities_bar.png` - Bar chart showing probabilities for each price range
+- `outputs/btc_probabilities_cdf.png` - Cumulative distribution function with highlighted price ranges
 
 ## Sample Output
 
